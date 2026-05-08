@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>TaskFlow</h1>
+      <div id="user-info" style="display:none">
+        <span id="user-name"></span>
+        <span id="user-role" class="badge"></span>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="auth-section">
+        <div class="tabs">
+          <button class="tab active" onclick="showTab('login')">Login</button>
+          <button class="tab" onclick="showTab('register')">Register</button>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <input type="email" id="login-email" placeholder="Email" required>
+          <input type="password" id="login-password" placeholder="Password" required>
+          <button type="submit">Login</button>
+        </form>
+
+        <form id="register-form" style="display:none" onsubmit="handleRegister(event)">
+          <input type="text" id="reg-name" placeholder="Full Name" required>
+          <input type="email" id="reg-email" placeholder="Email" required>
+          <input type="password" id="reg-password" placeholder="Password (min 6 chars)" required minlength="6">
+          <button type="submit">Register</button>
+        </form>
+      </section>
+
+      <section id="dashboard" style="display:none">
+        <div class="dashboard-header">
+          <h2>My Tasks</h2>
+          <div class="filters">
+            <select id="filter-status" onchange="loadTasks()">
+              <option value="">All Status</option>
+              <option value="pending">Pending</option>
+              <option value="in_progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+            <select id="filter-priority" onchange="loadTasks()">
+              <option value="">All Priority</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+
+        <form id="task-form" onsubmit="handleTaskSubmit(event)">
+          <input type="hidden" id="task-id">
+          <input type="text" id="task-title" placeholder="Task title" required>
+          <textarea id="task-desc" placeholder="Description (optional)" rows="2"></textarea>
+          <div class="form-row">
+            <select id="task-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+            <select id="task-status">
+              <option value="pending">Pending</option>
+              <option value="in_progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+            <input type="date" id="task-due">
+          </div>
+          <div class="form-row">
+            <button type="submit" id="task-submit-btn">Add Task</button>
+            <button type="button" id="task-cancel-btn" style="display:none" onclick="cancelEdit()">Cancel</button>
+          </div>
+        </form>
+
+        <div id="tasks-list"></div>
+        <div id="pagination"></div>
+      </section>
+
+      <section id="admin-section" style="display:none">
+        <h2>All Users (Admin)</h2>
+        <div id="users-list"></div>
+      </section>
+    </main>
+
+    <div id="toast"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
